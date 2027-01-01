@@ -33,7 +33,7 @@ the `totp_secret`**; WiFi is only ever returned by the PIN-gated `POST /unlock`.
 Never commit a secret, and never add one to `site/`.
 
 Files that could hold secrets are gitignored: `.env`, `secrets.json`,
-`parameter.json`, `esp32/secrets.h`. `.env.example` is the tracked template.
+`parameter.json`, `esp32/.env`. Each `.env` has a tracked `.env.example` template.
 
 ## Architecture
 
@@ -149,7 +149,8 @@ WiFi has `ssid`/`password`/`auth`/`notes`. See `docs/parameter.example.json`.
 After a config change, the Lambda caches per warm container — force a refresh
 with `aws lambda update-function-configuration --function-name home-office-unlock
 --description "..."`. After rotating the TOTP secret, also update Google
-Authenticator and `esp32/secrets.h`.
+Authenticator and `TOTP_SECRET` in `esp32/.env`, then re-provision the gadget with
+`python esp32/tools/provision.py` or it keeps showing stale codes.
 
 ## Testing helpers
 
