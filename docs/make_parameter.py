@@ -37,7 +37,7 @@ def main():
     uri = pyotp.TOTP(secret).provisioning_uri(name=ACCOUNT, issuer_name=ISSUER)
 
     print("\n=== TOTP secret generated ===")
-    print(f"Base32 secret (also goes in esp32/secrets.h): {secret}")
+    print(f"Base32 secret (also goes in esp32/.env as TOTP_SECRET): {secret}")
     print(f"otpauth URI: {uri}\n")
     try:
         import qrcode

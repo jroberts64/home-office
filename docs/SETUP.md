@@ -117,4 +117,6 @@ To rewrite the **whole** config interactively, re-run `make_parameter.py` instea
 After any change: the Lambda reads SSM on a cold start and caches per-container, so
 changes propagate within a few minutes — or force it immediately by updating the
 function config (see the `update-function-configuration` note in the deploy docs).
-If you rotated the TOTP secret, also update Google Authenticator and `esp32/secrets.h`.
+If you rotated the TOTP secret, also update Google Authenticator and
+`TOTP_SECRET` in `esp32/.env`, then re-provision the gadget with
+`python esp32/tools/provision.py`.
